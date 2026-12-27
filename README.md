@@ -12,8 +12,19 @@ A lightweight, free Windows desktop replacement for paid tunneling tools like ng
   <a href="output/GoTunnel.exe">
     <img src="https://img.shields.io/badge/Download-GoTunnel.exe_(Windows_x64)-10b981?style=for-the-badge&logo=windows&logoColor=white" alt="Download GoTunnel.exe" />
   </a>
-  <img src="https://img.shields.io/badge/Price-100%25_Free-3b82f6?style=for-the-badge" alt="100% Free" />
+  <a href="../../releases/latest">
+    <img src="https://img.shields.io/badge/Release-v1.0.0-3b82f6?style=for-the-badge&logo=github&logoColor=white" alt="Latest Release v1.0.0" />
+  </a>
+  <img src="https://img.shields.io/badge/Price-100%25_Free-1e293b?style=for-the-badge" alt="100% Free" />
   <img src="https://img.shields.io/badge/Dependencies-None_(Single_.exe)-1e293b?style=for-the-badge" alt="Zero Dependencies" />
+</p>
+
+<p>
+  <sub><strong>Built with:</strong></sub><br>
+  <img src="https://img.shields.io/badge/Go-1.22+-00ADD8?style=flat-square&logo=go&logoColor=white" alt="Go 1.22+" />
+  <img src="https://img.shields.io/badge/UI-HTML5_%2F_CSS3_%2F_JS-E34F26?style=flat-square&logo=html5&logoColor=white" alt="HTML5 CSS3 JS" />
+  <img src="https://img.shields.io/badge/Shell-WebView2-0078D7?style=flat-square&logo=microsoftedge&logoColor=white" alt="Microsoft Edge WebView2" />
+  <img src="https://img.shields.io/badge/Engine-Cloudflare_Tunnel-F38020?style=flat-square&logo=cloudflare&logoColor=white" alt="Cloudflare Tunnel" />
 </p>
 
 </div>
@@ -67,7 +78,13 @@ GoTunnel is compiled into a native Windows executable with zero interpreter over
 
 ## Quick Start (30 Seconds)
 
-1. **Download** [`output/GoTunnel.exe`](output/GoTunnel.exe) (only this single file is needed).
+**Option A — One-line PowerShell install (recommended):**
+```powershell
+irm https://raw.githubusercontent.com/AshikReza/gotunnel/main/install.ps1 | iex
+```
+
+**Option B — Manual download:**
+1. **Download** [`GoTunnel.exe`](https://github.com/AshikReza/gotunnel/releases/latest/download/GoTunnel.exe) (only this single file is needed).
 2. **Start your local project** as usual (e.g. `npm run dev`, `vite`, `python app.py`, etc.).
 3. **Open `GoTunnel.exe`** and click **Go live** next to your port.
 4. **Click or copy** the generated `https://` link to open it on any phone, tablet, or external device.
