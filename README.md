@@ -32,6 +32,13 @@ When you are building a Next.js portfolio, Vite frontend, or local API, sharing 
 
 ## GoTunnel vs. ngrok & Paid Alternatives
 
+> **Shorter bar = zero friction, zero cost, zero manual config.** Click the expandable matrix below the cards for full text details.
+
+![GoTunnel vs ngrok & Paid Alternatives Comparison Cards](assets/readme-matrix.svg)
+
+<details>
+<summary><strong>Click to expand the full side-by-side comparison table</strong></summary>
+
 | Feature | **GoTunnel** | **ngrok (Free Tier)** | **Paid Tunnel SaaS** |
 | :--- | :--- | :--- | :--- |
 | **Price** | **Free forever** (zero subscriptions) | Limited; paid plans for more features | $8 – $20+/month |
@@ -40,6 +47,8 @@ When you are building a Next.js portfolio, Vite frontend, or local API, sharing 
 | **Next.js / Vite Dev Mode** | **Works out of the box** (auto-rewrites `Host` & `Origin`) | Often blocked unless you edit config | Manual config needed |
 | **Browser Warning Page** | **None** — visitors open your site directly | Shows an ngrok interstitial warning page | Varies by tier |
 | **Self-Hosted Custom Domains** | **Built-in** (connect your own relay anytime) | Paid plans only | Paid plans only |
+
+</details>
 
 ---
 
