@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>GoTunnel — One-click localhost tunnels for Windows</title>
-  <meta name="description" content="Publish any local web app, Next.js portfolio, or API to a live HTTPS link in one click. Free standalone Windows executable replacing ngrok.">
+  <meta name="description" content="Publish any local web app, Next.js portfolio, or backend API to HTTPS in one click. Offline QR codes, Request Inspector, Webhook Replay, PIN lock, auto-expiry, IP blocking, and system tray mode.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500&family=Onest:wght@400;500;600&display=swap" rel="stylesheet">
@@ -25,6 +25,7 @@
       </a>
       <nav class="nav-links" aria-label="Sections">
         <a href="#how-it-works">How it works</a>
+        <a href="#features">Features</a>
         <a href="#compare">Compare</a>
         <a href="#install">Install</a>
         <a href="https://github.com/AshikReza/gotunnel" target="_blank" rel="noopener">GitHub</a>
@@ -49,6 +50,7 @@
     </div>
     <nav id="mobileNav" class="mobile-nav" aria-label="Mobile navigation">
       <a href="#how-it-works">How it works</a>
+      <a href="#features">Features</a>
       <a href="#compare">Compare</a>
       <a href="#install">Install</a>
       <a href="https://github.com/AshikReza/gotunnel" target="_blank" rel="noopener">GitHub</a>
@@ -56,7 +58,7 @@
   </header>
 
   <main id="top">
-    <!-- Hero: Asymmetric Split (Product Truth + Live Interactive Window) -->
+    <!-- Hero: Asymmetric Split (Product Truth + Live Interactive v1.2.0 Simulator) -->
     <section class="hero">
       <div class="wrap hero-split">
         <div class="hero-copy">
@@ -64,7 +66,7 @@
             <span class="h1-line">Publish <button id="heroSlot" type="button" class="hero-slot" title="Click to switch target"><span id="heroSlotCurrent" class="hero-slot-item">localhost</span></button></span>
             <span class="h1-line">over HTTPS in one click</span>
           </h1>
-          <p class="hero-sub hero-stagger" style="--d:1">A free Windows executable that replaces ngrok and paid tunnels auto detects web apps and backend APIs, rewrites Next.js and Vite headers, zero terminal setup</p>
+          <p class="hero-sub hero-stagger" style="--d:1">A free Windows executable that replaces ngrok and paid tunnels—auto-detects web apps and backend APIs, rewrites Next.js and Vite headers, zero terminal setup</p>
           <p class="hero-sub-note hero-stagger" style="--d:2">Share client previews or tunnel your backend API and front-end website to any device—no deploy needed</p>
 
           <div class="why-ledger hero-stagger" style="--d:3" aria-label="Why use GoTunnel instead of raw cloudflared or ngrok">
@@ -105,14 +107,15 @@
           </div>
         </div>
 
-        <div class="app-window" aria-label="Interactive GoTunnel v1.0.0 desktop app simulator">
+        <!-- Full 5-View Interactive GoTunnel v1.2.0 Desktop App Simulator -->
+        <div class="app-window" aria-label="Interactive GoTunnel v1.2.0 desktop app simulator">
           <div class="win-titlebar">
             <div class="win-title">
               <svg width="14" height="14" viewBox="0 0 64 64" aria-hidden="true">
                 <rect width="64" height="64" rx="14" fill="var(--accent)"/>
                 <path d="M14 50V32a18 18 0 0 1 36 0v18M23 50V33a9 9 0 0 1 18 0v17" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round"/>
               </svg>
-              <span>GoTunnel <span id="verTag" class="win-ver">v1.0.0</span></span>
+              <span>GoTunnel</span>
             </div>
             <div class="win-controls" aria-hidden="true">
               <span></span><span></span><span></span>
@@ -124,20 +127,34 @@
               <div class="win-nav" role="tablist" aria-label="App views">
                 <button type="button" class="win-nav-item is-active" data-win-view="apps" role="tab" aria-selected="true">
                   <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/></svg>
-                  <span class="win-nav-txt">Tunnels &amp; Apps</span>
+                  <span class="win-nav-txt">Tunnels</span>
                   <span id="winLiveCount" class="win-count">1</span>
+                </button>
+                <button type="button" class="win-nav-item" data-win-view="inspector" role="tab" aria-selected="false">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+                  <span class="win-nav-txt">Inspector</span>
+                  <span id="winReqCount" class="win-count is-muted">3</span>
+                </button>
+                <button type="button" class="win-nav-item" data-win-view="visitors" role="tab" aria-selected="false">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+                  <span class="win-nav-txt">Visitors</span>
+                  <span id="winVisCount" class="win-count is-muted">3</span>
                 </button>
                 <button type="button" class="win-nav-item" data-win-view="settings" role="tab" aria-selected="false">
                   <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.85 1 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
-                  <span class="win-nav-txt">Server Settings</span>
+                  <span class="win-nav-txt">Settings</span>
                 </button>
                 <button type="button" class="win-nav-item" data-win-view="guide" role="tab" aria-selected="false">
                   <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
-                  <span class="win-nav-txt">User Guide</span>
+                  <span class="win-nav-txt">Guide</span>
                 </button>
               </div>
 
               <div class="win-side-bottom">
+                <div class="win-mini-row">
+                  <button id="winAwakeBtn" type="button" class="win-mini-btn" aria-pressed="false" title="Prevent Windows sleep during demos">Awake</button>
+                  <button id="winTrayBtn" type="button" class="win-mini-btn" title="Simulate hiding to Windows tray">Tray</button>
+                </div>
                 <div class="win-side-foot">
                   <span id="stageDot" class="s-dot live"></span>
                   <span id="stageLabel">1 tunnel live</span>
@@ -146,7 +163,7 @@
                   <svg id="winScanIcon" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg>
                   <span id="winScanLabel">Scan ports</span>
                 </button>
-                <div id="verTagFoot" class="win-ver-foot">v1.0.0</div>
+                <div id="verTagFoot" class="win-ver-foot">v1.2.0</div>
               </div>
             </aside>
 
@@ -156,9 +173,9 @@
                 <div class="win-topbar">
                   <div>
                     <div class="win-h">Tunnels &amp; Apps</div>
-                    <div class="win-sub">Publish any local web app or API port with one click.</div>
+                    <div class="win-sub">One-click HTTPS, saved profiles, QR, and expiry limits</div>
                   </div>
-                  <input id="winSearch" class="win-search" type="search" placeholder="Filter port…" aria-label="Filter simulated ports">
+                  <input id="winSearch" class="win-search" type="search" placeholder="Filter port" aria-label="Filter simulated ports">
                 </div>
 
                 <div class="win-pills" role="group" aria-label="Filter simulated port kinds">
@@ -171,7 +188,7 @@
                 <div class="win-scroll">
                   <div id="winLiveWrap" class="win-group">
                     <div class="win-group-head">
-                      <span>ACTIVE TUNNELS</span>
+                      <span>Active tunnels</span>
                       <span id="winLiveHeadCnt">1 active</span>
                     </div>
                     <div id="winLiveRows" class="win-rows"></div>
@@ -179,7 +196,7 @@
 
                   <div class="win-group">
                     <div class="win-group-head">
-                      <span id="winListTitle">DETECTED LOCAL APPS</span>
+                      <span id="winListTitle">Detected local apps</span>
                       <span id="winListHeadCnt">3 shown</span>
                     </div>
                     <div id="winRows" class="win-rows"></div>
@@ -187,22 +204,50 @@
                 </div>
               </div>
 
-              <!-- Simulator View 2: Server Settings -->
+              <!-- Simulator View 2: Request Inspector + Webhook Replay -->
+              <div id="win-view-inspector" class="win-view" hidden>
+                <div class="win-topbar">
+                  <div>
+                    <div class="win-h">Request Inspector</div>
+                    <div class="win-sub">Click a request to view payloads, copy cURL, or replay</div>
+                  </div>
+                  <button id="winReplayBtn" type="button" class="w-btn">Replay</button>
+                </div>
+
+                <div class="win-insp-split">
+                  <div id="winReqList" class="win-insp-list"></div>
+                  <div id="winReqDet" class="win-insp-det"></div>
+                </div>
+              </div>
+
+              <!-- Simulator View 3: Visitors & IP Block -->
+              <div id="win-view-visitors" class="win-view" hidden>
+                <div class="win-topbar">
+                  <div>
+                    <div class="win-h">Visitors</div>
+                    <div class="win-sub">Active client IPs, browsers, and 1-click blocking</div>
+                  </div>
+                  <span id="winVisStat" class="win-pill-static">0 blocked</span>
+                </div>
+
+                <div id="winVisList" class="win-rows win-scroll"></div>
+              </div>
+
+              <!-- Simulator View 4: Server Settings -->
               <div id="win-view-settings" class="win-view" hidden>
                 <div class="win-topbar">
                   <div>
                     <div class="win-h">Server Settings</div>
-                    <div class="win-sub">Choose between free Quick Tunnels or your own gotunneld relay.</div>
+                    <div class="win-sub">Relay mode, system tray, keep-awake, and Ctrl+Alt+G</div>
                   </div>
                 </div>
 
                 <div class="win-panel">
-                  <div class="win-panel-title">Tunnel Mode &amp; Relay Server</div>
                   <label class="win-check">
                     <input id="winOwn" type="checkbox">
                     <span>
-                      <strong>Use my own server instead of free Quick Tunnels</strong>
-                      <small>Requires a running <code>gotunneld</code> instance and secret token.</small>
+                      <strong>Use my own server (gotunneld)</strong>
+                      <small>Enables custom subdomains over TLS</small>
                     </span>
                   </label>
                   <div id="winOwnFields" class="win-fields">
@@ -210,18 +255,14 @@
                       <span>Server address (host:port)</span>
                       <input id="winServer" type="text" value="tunnel.yourdomain.com:4443" disabled>
                     </label>
-                    <label class="win-field">
-                      <span>Secret token</span>
-                      <input id="winToken" type="password" placeholder="Leave blank to keep existing token" disabled>
-                    </label>
-                    <label class="win-check">
-                      <input id="winTls" type="checkbox" checked disabled>
-                      <span>
-                        <strong>Encrypted TLS connection</strong>
-                        <small>Keep enabled unless testing locally without certs.</small>
-                      </span>
-                    </label>
                   </div>
+                  <label class="win-check">
+                    <input id="winCloseTray" type="checkbox">
+                    <span>
+                      <strong>Closing hides to system tray</strong>
+                      <small>Press Ctrl+Alt+G anytime to restore</small>
+                    </span>
+                  </label>
                   <div class="win-save-row">
                     <button id="winSave" type="button" class="w-btn">Save settings</button>
                     <span id="winSaveMsg" class="win-save-msg" aria-live="polite"></span>
@@ -229,23 +270,73 @@
                 </div>
               </div>
 
-              <!-- Simulator View 3: User Guide -->
+              <!-- Simulator View 5: User Guide -->
               <div id="win-view-guide" class="win-view" hidden>
                 <div class="win-topbar">
                   <div>
                     <div class="win-h">User Guide</div>
-                    <div class="win-sub">Setup instructions, framework tips, and troubleshooting.</div>
+                    <div class="win-sub">Quick tips inside the desktop app</div>
                   </div>
                 </div>
 
                 <div class="win-pills" role="group" aria-label="User Guide sections">
-                  <button type="button" class="win-pill" data-wguide="0" aria-pressed="false">Quick Start</button>
-                  <button type="button" class="win-pill" data-wguide="1" aria-pressed="true">Framework Tips</button>
-                  <button type="button" class="win-pill" data-wguide="2" aria-pressed="false">Self-Host</button>
-                  <button type="button" class="win-pill" data-wguide="3" aria-pressed="false">Fix issues</button>
+                  <button type="button" class="win-pill" data-wguide="0" aria-pressed="true">Start</button>
+                  <button type="button" class="win-pill" data-wguide="1" aria-pressed="false">Profiles</button>
+                  <button type="button" class="win-pill" data-wguide="2" aria-pressed="false">QR &amp; Replay</button>
+                  <button type="button" class="win-pill" data-wguide="3" aria-pressed="false">Tray</button>
                 </div>
 
                 <div id="winGuideBody" class="win-panel win-guide-body"></div>
+              </div>
+
+              <!-- Simulator Overlay: QR Preview -->
+              <div id="winQrOverlay" class="win-submodal" hidden role="dialog" aria-label="Simulated QR preview">
+                <div class="win-submodal-card">
+                  <div class="win-submodal-head">
+                    <span id="winQrTitle">Scan on phone</span>
+                    <button id="winQrClose" type="button" class="w-copy" aria-label="Close QR preview">Close</button>
+                  </div>
+                  <div class="win-qr-plate" aria-hidden="true">
+                    <svg viewBox="0 0 21 21" shape-rendering="crispEdges">
+                      <rect width="21" height="21" fill="#ffffff"/>
+                      <path d="M1,1h7v7h-7zM2,2v5h5v-5zM3,3h3v3h-3zM13,1h7v7h-7zM14,2v5h5v-5zM15,3h3v3h-3zM1,13h7v7h-7zM2,14v5h5v-5zM3,15h3v3h-3zM10,2h1v2h-1zM10,6h1v3h-1zM2,10h3v1h-3zM7,10h2v1h-2zM11,10h2v1h-2zM15,10h4v1h-4zM10,12h2v2h-2zM14,12h2v1h-2zM18,12h2v2h-2zM12,15h3v2h-3zM17,15h2v4h-2zM10,17h1v3h-1zM13,18h3v2h-3z" fill="#0b0e14"/>
+                    </svg>
+                  </div>
+                  <span id="winQrUrl" class="win-qr-url"></span>
+                  <span class="win-sub">Sample preview—the real app generates offline scannable SVGs</span>
+                </div>
+              </div>
+
+              <!-- Simulator Overlay: Quick Profile Editor -->
+              <div id="winProfOverlay" class="win-submodal" hidden role="dialog" aria-label="Edit simulated port profile">
+                <div class="win-submodal-card is-left">
+                  <div class="win-submodal-head">
+                    <span id="winProfTitle">Profile :3000</span>
+                    <button id="winProfClose" type="button" class="w-copy" aria-label="Close profile editor">Close</button>
+                  </div>
+                  <label class="win-field">
+                    <span>Nickname</span>
+                    <input id="winProfNick" type="text" placeholder="Client portfolio">
+                  </label>
+                  <div class="win-pills" role="group" aria-label="Simulated expiry">
+                    <button type="button" class="win-pill" data-wexp="0" aria-pressed="true">Never</button>
+                    <button type="button" class="win-pill" data-wexp="15" aria-pressed="false">15m</button>
+                    <button type="button" class="win-pill" data-wexp="60" aria-pressed="false">1h</button>
+                    <button type="button" class="win-pill" data-wexp="1440" aria-pressed="false">24h</button>
+                  </div>
+                  <div class="win-mini-row">
+                    <label class="win-check"><input id="winProfPin" type="checkbox"><span><strong>PIN lock</strong></span></label>
+                    <label class="win-check"><input id="winProfCors" type="checkbox"><span><strong>Auto-CORS</strong></span></label>
+                  </div>
+                  <button id="winProfSave" type="button" class="w-btn">Save profile</button>
+                </div>
+              </div>
+
+              <!-- Simulator Overlay: Simulated System Tray Pill -->
+              <div id="winTrayToast" class="win-tray-toast" hidden>
+                <span class="s-dot live"></span>
+                <span id="winTrayText">Running in tray · Ctrl+Alt+G</span>
+                <button id="winTrayRestore" type="button" class="w-copy">Restore</button>
               </div>
             </div>
           </div>
@@ -283,6 +374,160 @@
             <h3>Anti-NXDOMAIN DNS checks</h3>
             <p>Confirms propagation on 1.1.1.1 and 8.8.8.8, probes edge routing, and flushes Windows DNS cache before marking a tunnel Live.</p>
             <div class="pipe-code">Connect → Global DNS → Local DNS → Live</div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Interactive Feature Walkthrough & Explorer (v1.2.0) -->
+    <section id="features" class="section">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <div>
+            <h2>Everything built into GoTunnel v1.2.0</h2>
+            <p>Explore each workflow interactively to see how GoTunnel protects previews and speeds up API debugging.</p>
+          </div>
+        </div>
+
+        <!-- 4-Step Interactive Walkthrough -->
+        <div class="walk-stage reveal">
+          <div class="walk-head">
+            <div>
+              <h3>From localhost to shareable link in four steps</h3>
+              <p>Step through the flow or press Auto-play to trace a request end to end</p>
+            </div>
+            <div class="walk-controls">
+              <button id="walkPrevBtn" type="button" class="btn btn-sm">Back</button>
+              <button id="walkPlayBtn" type="button" class="btn btn-sm">Auto-play</button>
+              <button id="walkNextBtn" type="button" class="btn btn-sm btn-accent">Next step</button>
+            </div>
+          </div>
+
+          <div class="walk-track" role="tablist" aria-label="GoTunnel workflow steps">
+            <div class="walk-line" aria-hidden="true"><div id="walkLineFill" class="walk-line-fill"></div></div>
+            <button type="button" class="walk-node" data-walk="0" role="tab" aria-selected="true">
+              <span class="walk-circle"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="14" rx="2"/><polyline points="7 11 10 13 7 15"/><line x1="12" y1="15" x2="16" y2="15"/></svg></span>
+              <span class="walk-lbl">Run local app</span>
+              <span class="walk-sub">:3000 / :8080</span>
+            </button>
+            <button type="button" class="walk-node" data-walk="1" role="tab" aria-selected="false">
+              <span class="walk-circle"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></span>
+              <span class="walk-lbl">Protect profile</span>
+              <span class="walk-sub">PIN · Expiry · CORS</span>
+            </button>
+            <button type="button" class="walk-node" data-walk="2" role="tab" aria-selected="false">
+              <span class="walk-circle"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 14h3v3h-3zM20 14v.01M14 20h.01M17 20h3v-3"/></svg></span>
+              <span class="walk-lbl">Share via QR</span>
+              <span class="walk-sub">HTTPS offline SVG</span>
+            </button>
+            <button type="button" class="walk-node" data-walk="3" role="tab" aria-selected="false">
+              <span class="walk-circle"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg></span>
+              <span class="walk-lbl">Inspect &amp; replay</span>
+              <span class="walk-sub">Webhooks · IPs</span>
+            </button>
+          </div>
+
+          <div id="walkDetail" class="walk-detail" aria-live="polite">
+            <div>
+              <div id="walkDetTitle" class="walk-det-title">Run your local app or API as usual</div>
+              <p id="walkDetDesc" class="walk-det-desc">GoTunnel scans listening Windows ports automatically—no terminal commands or port numbers to type.</p>
+            </div>
+            <div id="walkDetCode" class="pipe-code">npm run dev  ->  detected as :3000 Frontend</div>
+          </div>
+        </div>
+
+        <!-- 6 Interactive Feature Cards -->
+        <div class="feat-grid">
+          <article class="feat-card reveal">
+            <div class="f-icon-box">
+              <svg class="ico-qr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect class="qr-corner qr-c1" x="3" y="3" width="7" height="7" rx="1"/>
+                <rect class="qr-corner qr-c2" x="14" y="3" width="7" height="7" rx="1"/>
+                <rect class="qr-corner qr-c3" x="3" y="14" width="7" height="7" rx="1"/>
+                <path d="M14 14h3v3h-3zM20 14v.01M14 20h.01M17 20h3v-3"/>
+              </svg>
+            </div>
+            <h3>Instant offline QR codes</h3>
+            <p>Click QR beside any live link to open on an iPhone or Android in one second. Built in pure Go with zero external API calls, plus one-click SVG export for client decks.</p>
+            <div class="feat-foot">
+              <span class="feat-meta">Pure Go · Download SVG</span>
+            </div>
+          </article>
+
+          <article class="feat-card reveal">
+            <div class="f-icon-box">
+              <svg class="ico-replay" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <g class="r-arc"><polyline points="1 4 1 10 7 10"/><path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"/></g>
+              </svg>
+            </div>
+            <h3>Request Inspector &amp; Webhook Replay</h3>
+            <p>Inspect the latest 200 requests, formatted JSON bodies, headers, latency, and copy as cURL. Fix a failing webhook handler and hit Replay to re-fire it directly to localhost.</p>
+            <div class="feat-demo">
+              <button id="demoReplayBtn" type="button" class="demo-chip">Try: Replay 500 webhook</button>
+              <span id="demoReplayOut" class="demo-out" aria-live="polite">POST /api/webhook · 500</span>
+            </div>
+          </article>
+
+          <article class="feat-card reveal">
+            <div class="f-icon-box">
+              <svg class="ico-lock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="4" y="11" width="16" height="10" rx="2"/>
+                <path class="l-shackle" d="M8 11V7a4 4 0 0 1 8 0v4"/>
+              </svg>
+            </div>
+            <h3>Auto-expiring links &amp; PIN lock</h3>
+            <p>Set temporary share limits and require a passcode before visitors reach your local app. Extend live demos by +15m anytime without regenerating the URL.</p>
+            <div class="demo-pills" role="group" aria-label="Expiry behavior preview">
+              <button type="button" class="demo-pill" data-fexp="0" aria-pressed="true">15 min</button>
+              <button type="button" class="demo-pill" data-fexp="1" aria-pressed="false">1 hr</button>
+              <button type="button" class="demo-pill" data-fexp="2" aria-pressed="false">Max hits</button>
+              <button type="button" class="demo-pill" data-fexp="3" aria-pressed="false">PIN lock</button>
+            </div>
+            <div id="demoExpOut" class="demo-note">Stops automatically in 15 min with a live countdown and +15m button.</div>
+          </article>
+
+          <article class="feat-card reveal">
+            <div class="f-icon-box">
+              <svg class="ico-shield" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+                <polyline class="s-chk" points="9 12 11 14 15 10"/>
+              </svg>
+            </div>
+            <h3>Visitors, rate limiting &amp; IP block</h3>
+            <p>See every active client IP, browser or webhook source, last path, and hit count. Throttle noisy clients with 429 limits or block any IP immediately with 403.</p>
+            <div class="feat-demo">
+              <button id="demoBlockBtn" type="button" class="demo-chip">Block 192.0.2.88</button>
+              <span id="demoBlockOut" class="demo-out" aria-live="polite">Status: Active</span>
+            </div>
+          </article>
+
+          <article class="feat-card reveal">
+            <div class="f-icon-box">
+              <svg class="ico-sliders" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true">
+                <line x1="4" y1="21" x2="4" y2="3"/><line x1="12" y1="21" x2="12" y2="3"/><line x1="20" y1="21" x2="20" y2="3"/>
+                <line class="sl-k1" x1="1" y1="14" x2="7" y2="14"/><line class="sl-k2" x1="9" y1="8" x2="15" y2="8"/><line class="sl-k3" x1="17" y1="15" x2="23" y2="15"/>
+              </svg>
+            </div>
+            <h3>Saved profiles &amp; Auto-CORS</h3>
+            <p>Save a port's nickname, custom subdomain, PIN, expiry, rate limit, CORS preflight fixer, and favorite tray shortcut inside gotunnel.json so one click restores your setup.</p>
+            <div class="feat-foot">
+              <span class="feat-meta">Auto-CORS handles OPTIONS 204</span>
+            </div>
+          </article>
+
+          <article class="feat-card reveal">
+            <div class="f-icon-box">
+              <svg class="ico-cup" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M18 8h1a4 4 0 0 1 0 8h-1"/><path d="M2 8h16v9a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4V8z"/>
+                <line class="c-steam" x1="6" y1="2" x2="6" y2="5"/><line class="c-steam" x1="10" y1="2" x2="10" y2="5"/><line class="c-steam" x1="14" y1="2" x2="14" y2="5"/>
+              </svg>
+            </div>
+            <h3>System tray, hotkey &amp; Keep Awake</h3>
+            <p>Minimize to the Windows tray with a live green dot, copy URLs or toggle your favorite port from the right-click menu, and toggle Keep Awake during client presentations.</p>
+            <div class="keycap-row" aria-label="Global hotkey Ctrl Alt G">
+              <span class="keycap">Ctrl</span><span class="keycap-plus">+</span><span class="keycap">Alt</span><span class="keycap-plus">+</span><span class="keycap">G</span>
+              <span class="feat-meta" style="margin-left:8px">Show / hide anywhere</span>
+            </div>
           </article>
         </div>
       </div>
@@ -522,12 +767,32 @@
               <div class="m-cell m-ngrok">Paid plans only</div>
               <div class="m-cell m-saas">Paid plans only</div>
             </div>
+
+            <div class="matrix-row" data-cat="dx">
+              <div class="m-cell m-feat">Inspector &amp; Webhook Replay</div>
+              <div class="m-cell m-win">
+                <svg class="m-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+                <span>Built-in (200 reqs, cURL, 1-click replay)</span>
+              </div>
+              <div class="m-cell m-ngrok">Local web UI; limits on replay/history</div>
+              <div class="m-cell m-saas">Usually paid tier</div>
+            </div>
+
+            <div class="matrix-row" data-cat="cost">
+              <div class="m-cell m-feat">PIN Lock, Expiry &amp; IP Block</div>
+              <div class="m-cell m-win">
+                <svg class="m-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+                <span>Built-in free in Go reverse proxy</span>
+              </div>
+              <div class="m-cell m-ngrok">Paid plans for full access controls</div>
+              <div class="m-cell m-saas">Paid plans only</div>
+            </div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- Install & Requirements -->
+    <!-- Install, Requirements & Quick Answers -->
     <section id="install" class="section">
       <div class="wrap">
         <div class="install-grid reveal">
@@ -543,7 +808,7 @@
             <ol class="steps-list">
               <li><strong>Start your local project</strong> (for example <code>npm run dev</code>).</li>
               <li><strong>Open GoTunnel</strong> and click <strong>Go live</strong> beside your port.</li>
-              <li><strong>Share the link</strong> on any phone or external browser.</li>
+              <li><strong>Share the link or QR code</strong>, or open <strong>Inspector</strong> to debug APIs and webhooks.</li>
             </ol>
 
             <div style="margin-top:20px;display:flex;gap:12px;flex-wrap:wrap;align-items:center">
@@ -559,10 +824,32 @@
             <div class="req-list">
               <p><strong>System:</strong> Windows 10 or Windows 11 (64-bit) with Microsoft Edge WebView2 Runtime (built into Windows 11 and most updated Windows 10 PCs).</p>
               <p><strong>Zero dependencies:</strong> No Go, Rust, Node.js, or external binaries required—everything is bundled inside <code>GoTunnel.exe</code>.</p>
-              <p><strong>Quick Tunnel limits:</strong> Generates a random <code>*.trycloudflare.com</code> link on each start, supports up to 200 concurrent requests, and shuts down all active tunnels when you close GoTunnel.</p>
-              <p><strong>Self-hosting:</strong> Connect your own custom domain relay anytime under Server Settings inside the app.</p>
+              <p><strong>Quick Tunnel limits:</strong> Generates a random <code>*.trycloudflare.com</code> link on each start, supports up to 200 concurrent requests, and shuts down all active tunnels when you quit GoTunnel.</p>
+              <p><strong>Built-in tools:</strong> Offline QR SVG generator, in-memory Request Inspector &amp; Replay, Visitors &amp; IP block, saved profiles, Keep Awake, and system tray (<code>Ctrl+Alt+G</code>).</p>
             </div>
           </aside>
+        </div>
+
+        <div class="faq-wrap reveal">
+          <h2>Common questions</h2>
+          <div class="faq-list">
+            <details class="faq-item" open>
+              <summary><span>Why use GoTunnel instead of raw cloudflared</span><svg class="faq-chev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></summary>
+              <p>Raw <code>cloudflared</code> is great if you enjoy CLI flags and manual per-project configs. GoTunnel runs on top of it with a local Go reverse proxy that fixes Next.js/Vite headers, checks and flushes DNS automatically, and adds offline QR codes, Request Inspector, Webhook Replay, PIN locks, expiry limits, IP blocking, profiles, and a system tray.</p>
+            </details>
+            <details class="faq-item">
+              <summary><span>Why does my Quick Tunnel URL change after restarting</span><svg class="faq-chev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></summary>
+              <p>Free Cloudflare Quick Tunnels assign a random link whenever you stop and start a tunnel. Restarting <code>npm run dev</code> keeps the exact same URL as long as GoTunnel stays live. For permanent custom subdomains, connect your own <code>gotunneld</code> server under Server Settings.</p>
+            </details>
+            <details class="faq-item">
+              <summary><span>Does captured traffic or QR data leave my computer</span><svg class="faq-chev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></summary>
+              <p>No. QR codes are generated locally in pure Go with zero external requests, and the Request Inspector (latest 200 requests, 64 KB body cap) and visitor tracker live strictly in RAM until you click Clear or quit GoTunnel.</p>
+            </details>
+            <details class="faq-item">
+              <summary><span>How do I keep GoTunnel running quietly in the background</span><svg class="faq-chev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></summary>
+              <p>Click <strong>Hide tray</strong> in the sidebar footer (or turn on <em>Closing hides to system tray</em> in Server Settings). Press <code>Ctrl+Alt+G</code> anywhere on Windows to restore or hide the window, and right-click the tray icon to copy URLs, toggle your favorite port, or quit.</p>
+            </details>
+          </div>
         </div>
       </div>
     </section>
