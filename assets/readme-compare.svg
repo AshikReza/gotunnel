@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 184" width="880" height="184" role="img" aria-label="GoTunnel vs CLI Tunneling Tools">
+  <rect width="880" height="184" rx="16" fill="#0b0e14" stroke="#212938" stroke-width="1.5"/>
+
+  <!-- Row 1: Legacy CLI tools -->
+  <g transform="translate(24, 22)">
+    <rect width="832" height="62" rx="10" fill="#141923" stroke="#263042"/>
+    <text x="18" y="26" fill="#94a3b8" font-family="Segoe UI, sans-serif" font-size="12" font-weight="600">Traditional CLI Tools (ngrok / manual tunnels)</text>
+    <text x="18" y="46" fill="#64748b" font-family="Cascadia Code, Consolas, monospace" font-size="11.5">Install CLI -> Sign up -> Copy token -> Run terminal cmd -> Edit allowedDevOrigins -> Hit warning page</text>
+    <rect x="708" y="18" width="106" height="26" rx="6" fill="#ef44441a" stroke="#ef444444"/>
+    <text x="761" y="35" text-anchor="middle" fill="#fca5a5" font-family="Segoe UI, sans-serif" font-size="11" font-weight="600">5+ Manual Steps</text>
+  </g>
+
+  <!-- Row 2: GoTunnel -->
+  <g transform="translate(24, 98)">
+    <rect width="832" height="64" rx="10" fill="#10b98110" stroke="#10b98166"/>
+    <text x="18" y="26" fill="#f1f5f9" font-family="Segoe UI, sans-serif" font-size="13" font-weight="700">GoTunnel Desktop App</text>
+    <text x="18" y="47" fill="#34d399" font-family="Cascadia Code, Consolas, monospace" font-size="12">Open GoTunnel.exe -> Click "Go live" -> Instant HTTPS URL</text>
+
+    <!-- Animated Speed Progress Bar -->
+    <rect x="500" y="26" width="186" height="10" rx="5" fill="#0b0e14" stroke="#212938"/>
+    <rect x="502" y="28" width="0" height="6" rx="3" fill="#10b981">
+      <animate attributeName="width" values="18;182;182" dur="2.2s" repeatCount="indefinite"/>
+    </rect>
+
+    <rect x="708" y="19" width="106" height="26" rx="6" fill="#10b98126" stroke="#10b98166"/>
+    <text x="761" y="36" text-anchor="middle" fill="#34d399" font-family="Segoe UI, sans-serif" font-size="11.5" font-weight="700">1-Click &amp; Free</text>
+  </g>
+</svg>

@@ -1,0 +1,14 @@
+# Keep source code private locally; publish only GoTunnel.exe, README, and visual assets
+cmd/
+internal/
+build.ps1
+go.mod
+go.sum
+*.syso
+
+# Dev / local runtime artifacts
+output/*
+!output/GoTunnel.exe
+.agents/
+.aider-desk/
+.impeccable/
