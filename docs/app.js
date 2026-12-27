@@ -2,6 +2,7 @@ const $ = (id) => document.getElementById(id);
 
 const RELEASE_EXE = "https://github.com/AshikReza/gotunnel/releases/latest/download/GoTunnel.exe";
 const RELEASE_API = "https://api.github.com/repos/AshikReza/gotunnel/releases/latest";
+const REPO_API = "https://api.github.com/repos/AshikReza/gotunnel";
 const PS_INSTALL = "irm https://raw.githubusercontent.com/AshikReza/gotunnel/main/install.ps1 | iex";
 
 const iconSpin = `<svg class="spin-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M21 12a9 9 0 1 1-6.219-8.56"/></svg>`;
@@ -58,6 +59,29 @@ async function loadReleaseMeta() {
   }
 }
 loadReleaseMeta();
+
+// 3b. Live GitHub Star Count + Tactile Feedback
+async function loadStarCount() {
+  const countEl = $("starCount");
+  if (!countEl) return;
+  try {
+    const res = await fetch(REPO_API, { headers: { Accept: "application/vnd.github+json" } });
+    if (!res.ok) return;
+    const data = await res.json();
+    if (typeof data.stargazers_count === "number") {
+      const n = data.stargazers_count;
+      countEl.textContent = n >= 1000 ? (n / 1000).toFixed(1) + "k" : String(n);
+      countEl.hidden = false;
+    }
+  } catch {
+    // keep hidden if offline or rate-limited
+  }
+}
+loadStarCount();
+
+$("starBtn")?.addEventListener("click", () => {
+  $("starBtn")?.classList.add("is-starred");
+});
 
 // 4. Cinetic Hero Stage (Ready -> Connect -> Global DNS -> Local DNS -> Live)
 let stageState = 0; // 0=idle, 1=connect, 2=global dns, 3=local dns, 4=live

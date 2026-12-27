@@ -142,6 +142,50 @@ html, body {
 .icon-btn:hover { color: var(--color-ink); background: var(--color-paper-2); border-color: var(--color-rule); }
 .menu-btn { display: none; }
 
+/* Star on GitHub Navbar Button */
+.star-btn {
+  display: inline-flex; align-items: center; gap: 6px;
+  min-height: 32px; padding: 5px 11px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--color-rule-strong);
+  background: var(--color-paper-2);
+  color: var(--color-ink);
+  font: 600 12.5px/1 var(--font-sans);
+  text-decoration: none;
+  cursor: pointer;
+  transition: border-color var(--dur-micro), background var(--dur-micro), transform var(--dur-micro);
+}
+.star-btn:hover {
+  border-color: var(--color-warn);
+  background: var(--color-paper-3);
+}
+.star-btn:active { transform: scale(0.97); }
+.star-ico {
+  color: var(--color-warn);
+  transition: transform 0.28s var(--ease-out), fill 0.2s ease;
+  flex-shrink: 0;
+}
+.star-btn:hover .star-ico {
+  transform: scale(1.18) rotate(12deg);
+  fill: var(--color-warn);
+}
+.star-btn.is-starred .star-ico {
+  fill: var(--color-warn);
+  animation: starPop 0.36s var(--ease-out);
+}
+.star-count {
+  padding-left: 7px;
+  border-left: 1px solid var(--color-rule-strong);
+  font: 600 11.5px/1 var(--font-mono);
+  color: var(--color-ink-2);
+  font-variant-numeric: tabular-nums;
+}
+@keyframes starPop {
+  0% { transform: scale(1); }
+  50% { transform: scale(1.35) rotate(15deg); }
+  100% { transform: scale(1) rotate(0); }
+}
+
 /* Mobile Nav Drawer */
 .mobile-nav {
   display: none;
@@ -972,7 +1016,9 @@ html, body {
   .wrap { padding: 0 16px; }
   .nav-links { display: none; }
   .menu-btn { display: inline-grid; }
-  .nav-dl-label { display: none; }
+  .nav-dl-label, .star-label { display: none; }
+  .star-btn { padding: 5px 9px; gap: 5px; }
+  .star-count { padding-left: 5px; }
 
   .hero { min-height: auto; display: block; padding: 36px 0 48px; }
   .hero-compare-link { font-size: 12px; gap: 7px; margin-bottom: 12px; flex-wrap: wrap; justify-content: center; }
