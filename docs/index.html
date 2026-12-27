@@ -1,0 +1,503 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>GoTunnel — Instant Localhost Tunnels for Windows</title>
+  <meta name="description" content="Publish any local web app, Next.js portfolio, or API to a live HTTPS link in one click. Free standalone Windows .exe replacement for ngrok.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600;700&family=Onest:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2064%2064%22%3E%3ClinearGradient%20id%3D%22g%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20stop-color%3D%22%236d6afc%22/%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%2335d6ed%22/%3E%3C/linearGradient%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2216%22%20fill%3D%22url%28%23g%29%22/%3E%3Cpath%20d%3D%22M14%2050V32a18%2018%200%200%201%2036%200v18M23%2050V33a9%209%200%200%201%2018%200v17%22%20fill%3D%22none%22%20stroke%3D%22%23fff%22%20stroke-width%3D%225%22%20stroke-linecap%3D%22round%22/%3E%3Ccircle%20cx%3D%2232%22%20cy%3D%2249%22%20r%3D%223.5%22%20fill%3D%22%23fff%22/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="styles.css">
+  <noscript><style>.preloader{display:none!important}.reveal,.hero-line-inner,.hero-sub,.hero-compare-link,.hero-demo-line,.info-card{opacity:1!important;transform:none!important}.info-fill{transform:scaleX(var(--w,1))!important}</style></noscript>
+</head>
+<body>
+  <!-- Tunnel Preloader -->
+  <div id="preloader" class="preloader" aria-hidden="true">
+    <div class="loader-core">
+      <svg class="loader-arc" viewBox="0 0 64 64">
+        <defs><linearGradient id="lgLoad" x2="1" y2="1"><stop stop-color="#6d6afc"/><stop offset="1" stop-color="#35d6ed"/></linearGradient></defs>
+        <circle cx="32" cy="32" r="24" fill="none" stroke="var(--color-rule)" stroke-width="4"/>
+        <path class="arc-spin" d="M32 8a24 24 0 0 1 24 24" fill="none" stroke="url(#lgLoad)" stroke-width="4" stroke-linecap="round"/>
+      </svg>
+      <div class="loader-bar"><div class="loader-bar-fill"></div></div>
+      <span class="loader-label">Starting GoTunnel…</span>
+    </div>
+  </div>
+
+  <!-- Minimal Top Nav -->
+  <header class="site-nav">
+    <div class="wrap nav-inner">
+      <a href="#top" class="brand-link" aria-label="GoTunnel home">
+        <svg width="28" height="28" aria-hidden="true" viewBox="0 0 64 64">
+          <defs><linearGradient id="lgNav" x2="1" y2="1"><stop stop-color="#6d6afc"/><stop offset="1" stop-color="#35d6ed"/></linearGradient></defs>
+          <rect width="64" height="64" rx="16" fill="url(#lgNav)"/>
+          <path d="M14 50V32a18 18 0 0 1 36 0v18M23 50V33a9 9 0 0 1 18 0v17" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round"/>
+          <circle cx="32" cy="49" r="3.5" fill="#fff"/>
+        </svg>
+        <span>GoTunnel</span>
+      </a>
+      <nav class="nav-links" aria-label="Sections">
+        <a href="#how-it-works">How it works</a>
+        <a href="#compare">Compare</a>
+        <a href="#install">Install</a>
+        <a href="https://github.com/AshikReza/gotunnel" target="_blank" rel="noopener">GitHub</a>
+      </nav>
+      <div class="nav-right">
+        <button id="themeToggle" type="button" class="icon-btn" aria-label="Toggle light or dark theme" title="Toggle theme">
+          <svg id="themeIcon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>
+        </button>
+        <a class="btn btn-xs" href="https://github.com/AshikReza/gotunnel/releases/latest/download/GoTunnel.exe">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+          <span class="nav-dl-label">Download</span>
+        </a>
+        <button id="menuBtn" type="button" class="icon-btn menu-btn" aria-expanded="false" aria-controls="mobileNav" aria-label="Open navigation menu">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/></svg>
+        </button>
+      </div>
+    </div>
+    <nav id="mobileNav" class="mobile-nav" aria-label="Mobile navigation">
+      <a href="#how-it-works">How it works</a>
+      <a href="#compare">Compare</a>
+      <a href="#install">Install</a>
+      <a href="https://github.com/AshikReza/gotunnel" target="_blank" rel="noopener">GitHub</a>
+    </nav>
+  </header>
+
+  <main id="top">
+    <!-- Hero: Cinetic Minimal Centerpiece -->
+    <section class="hero">
+      <div class="wrap hero-center">
+        <div class="hero-copy">
+          <a href="#compare" class="hero-compare-link">
+            <span>The free alternative to ngrok and paid tunnel tools</span>
+            <span class="hero-compare-sep" aria-hidden="true"></span>
+            <span class="hero-compare-cta">Compare <span class="hero-compare-arrow" aria-hidden="true">→</span></span>
+          </a>
+          <h1>
+            <span class="hero-line"><span class="hero-line-inner">Publish <button id="heroSlot" type="button" class="hero-slot" title="Click to switch target"><span id="heroSlotCurrent" class="hero-slot-item">localhost</span></button></span></span>
+            <span class="hero-line"><span class="hero-line-inner hero-line-2">over HTTPS in one click.</span></span>
+          </h1>
+          <p class="hero-sub">
+            One standalone Windows executable that shares any local web app—with
+            <a href="#how-it-works" class="sub-link">automatic port detection</a>,
+            <a href="#compare" class="sub-link">zero paid plans</a>, and
+            <a href="#install" class="sub-link">no terminal setup</a>.
+          </p>
+          <button id="demoNote" type="button" class="hero-demo-line" title="Click to replay live tunnel demo">
+            <svg class="demo-arch" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+              <path class="arch-outer" d="M4 19V12a8 8 0 0 1 16 0v7"/>
+              <path class="arch-inner" d="M8.5 19v-6.5a3.5 3.5 0 0 1 7 0V19"/>
+              <circle cx="12" cy="18.5" r="1.2" fill="currentColor" stroke="none"/>
+            </svg>
+            <span class="demo-text">
+              Demo live work to <span class="demo-em">clients</span> or test on <span class="demo-em">any device</span>—<span class="demo-key">no deployment needed.</span>
+            </span>
+          </button>
+        </div>
+
+        <!-- Single Kinetic Product Stage -->
+        <div class="stage-frame" aria-label="Interactive GoTunnel live demonstration">
+          <div class="stage-chrome">
+            <div class="stage-brand">
+              <svg width="18" height="18" viewBox="0 0 64 64" aria-hidden="true">
+                <defs><linearGradient id="lgStage" x2="1" y2="1"><stop stop-color="#6d6afc"/><stop offset="1" stop-color="#35d6ed"/></linearGradient></defs>
+                <rect width="64" height="64" rx="16" fill="url(#lgStage)"/>
+                <path d="M14 50V32a18 18 0 0 1 36 0v18M23 50V33a9 9 0 0 1 18 0v17" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round"/>
+                <circle cx="32" cy="49" r="3.5" fill="#fff"/>
+              </svg>
+              <span>GoTunnel</span>
+              <span id="verTag" class="stage-ver">v1.0.0</span>
+            </div>
+            <div class="stage-status" aria-live="polite">
+              <span id="stageDot" class="s-dot"></span>
+              <span id="stageLabel">Ready on :3000</span>
+            </div>
+          </div>
+
+          <div class="stage-body">
+            <div class="stage-row">
+              <div class="stage-local">
+                <span class="stage-port">:3000</span>
+                <span class="stage-tag">Next.js</span>
+              </div>
+
+              <div class="stage-conduit" aria-hidden="true">
+                <span id="stageBeam" class="stage-beam"></span>
+              </div>
+
+              <div id="stageOutput" class="stage-output">
+                <span class="stage-placeholder">Click Go live to publish</span>
+              </div>
+
+              <button id="stageAction" type="button" class="btn btn-brand stage-btn">Go live</button>
+            </div>
+
+            <div id="stagePhases" class="stage-phases" aria-hidden="true">
+              <span class="phase-step" data-phase="1">01 Connect</span>
+              <span class="phase-sep"></span>
+              <span class="phase-step" data-phase="2">02 Global DNS</span>
+              <span class="phase-sep"></span>
+              <span class="phase-step" data-phase="3">03 Local DNS</span>
+              <span class="phase-note">Host &amp; Origin rewritten automatically</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Primary Actions -->
+        <div class="hero-actions">
+          <a class="btn btn-brand" href="https://github.com/AshikReza/gotunnel/releases/latest/download/GoTunnel.exe">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+            <span>Download GoTunnel.exe</span>
+          </a>
+          <button id="copyHeroPs" type="button" class="btn">
+            <span>Copy PowerShell install</span>
+          </button>
+        </div>
+
+        <div class="hero-meta" aria-live="polite">
+          <span id="releaseSize"><span class="meta-skel"></span></span>
+          <span>Windows 10/11 x64</span>
+          <span>Free &amp; standalone</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- How It Works -->
+    <section id="how-it-works" class="section">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <div>
+            <h2>How GoTunnel works under the hood</h2>
+          </div>
+          <p>Compiled natively in Go with zero interpreter overhead—built for speed, reliability, and effortless dev workflows.</p>
+        </div>
+
+        <div class="pipeline-grid">
+          <article class="pipe-card reveal">
+            <span class="pipe-num">01 · Detect</span>
+            <h3>Automatic port discovery</h3>
+            <p>Concurrently scans listening Windows ports and classifies Frontend web apps, Backend APIs, and other services automatically.</p>
+            <div class="pipe-code">:3000 Frontend (node.exe) · :8080 Backend</div>
+          </article>
+
+          <article class="pipe-card reveal">
+            <span class="pipe-num">02 · Rewrite</span>
+            <h3>Zero-config Next.js &amp; Vite fix</h3>
+            <p>Forwards HTTP and WebSockets directly over loopback while rewriting Host, Origin, and Referer so dev HMR and fonts never block.</p>
+            <div class="pipe-code">Host: localhost · WebSockets &amp; HMR intact</div>
+          </article>
+
+          <article class="pipe-card reveal">
+            <span class="pipe-num">03 · Verify</span>
+            <h3>Anti-NXDOMAIN DNS checks</h3>
+            <p>Confirms propagation on 1.1.1.1 and 8.8.8.8, probes edge routing, and flushes Windows DNS cache before marking a tunnel Live.</p>
+            <div class="pipe-code">Connect → Global DNS → Local DNS → Live</div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Comparison Infographic Grid + Expandable Matrix -->
+    <section id="compare" class="section">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <div>
+            <h2>GoTunnel vs. ngrok &amp; paid alternatives</h2>
+            <p style="margin-top:6px">Shorter bar means zero cost, zero terminal friction, and zero manual config.</p>
+          </div>
+          <div class="filter-tabs" role="group" aria-label="Filter comparison cards">
+            <button type="button" class="tab-btn" data-cat="all" aria-pressed="true">All 6</button>
+            <button type="button" class="tab-btn" data-cat="dx" aria-pressed="false">Developer DX</button>
+            <button type="button" class="tab-btn" data-cat="cost" aria-pressed="false">Cost &amp; Access</button>
+          </div>
+        </div>
+
+        <!-- 6-Card Animated Infographic Grid (3x2) -->
+        <div class="infographic-grid">
+          <article class="info-card" data-cat="cost" style="--i:0">
+            <div class="info-card-head">
+              <h3>Price &amp; Subscriptions</h3>
+              <span class="info-badge">Cost</span>
+            </div>
+            <div class="info-bars">
+              <div class="info-bar-row">
+                <div class="info-meta"><span class="info-name win">GoTunnel</span><span class="info-val win">$0 forever</span></div>
+                <div class="info-track win-track"><div class="info-fill win" style="--w:0.12"></div></div>
+              </div>
+              <div class="info-bar-row">
+                <div class="info-meta"><span class="info-name">ngrok (Free)</span><span class="info-val">Strict limits</span></div>
+                <div class="info-track"><div class="info-fill ngrok" style="--w:0.64"></div></div>
+              </div>
+              <div class="info-bar-row">
+                <div class="info-meta"><span class="info-name">Paid SaaS</span><span class="info-val">$8–$20+/mo</span></div>
+                <div class="info-track"><div class="info-fill saas" style="--w:0.96"></div></div>
+              </div>
+            </div>
+            <div class="info-takeaway">Free forever</div>
+          </article>
+
+          <article class="info-card" data-cat="dx" style="--i:1">
+            <div class="info-card-head">
+              <h3>Setup &amp; Installation</h3>
+              <span class="info-badge">Setup</span>
+            </div>
+            <div class="info-bars">
+              <div class="info-bar-row">
+                <div class="info-meta"><span class="info-name win">GoTunnel</span><span class="info-val win">1 .exe file</span></div>
+                <div class="info-track win-track"><div class="info-fill win" style="--w:0.11"></div></div>
+              </div>
+              <div class="info-bar-row">
+                <div class="info-meta"><span class="info-name">ngrok (Free)</span><span class="info-val">CLI + signup + token</span></div>
+                <div class="info-track"><div class="info-fill ngrok" style="--w:0.86"></div></div>
+              </div>
+              <div class="info-bar-row">
+                <div class="info-meta"><span class="info-name">Paid SaaS</span><span class="info-val">CLI + account</span></div>
+                <div class="info-track"><div class="info-fill saas" style="--w:0.76"></div></div>
+              </div>
+            </div>
+            <div class="info-takeaway">Zero runtime needed</div>
+          </article>
+
+          <article class="info-card" data-cat="dx" style="--i:2">
+            <div class="info-card-head">
+              <h3>Port Discovery</h3>
+              <span class="info-badge">Speed</span>
+            </div>
+            <div class="info-bars">
+              <div class="info-bar-row">
+                <div class="info-meta"><span class="info-name win">GoTunnel</span><span class="info-val win">Auto live scan</span></div>
+                <div class="info-track win-track"><div class="info-fill win" style="--w:0.12"></div></div>
+              </div>
+              <div class="info-bar-row">
+                <div class="info-meta"><span class="info-name">ngrok (Free)</span><span class="info-val">Manual CLI typing</span></div>
+                <div class="info-track"><div class="info-fill ngrok" style="--w:0.82"></div></div>
+              </div>
+              <div class="info-bar-row">
+                <div class="info-meta"><span class="info-name">Paid SaaS</span><span class="info-val">Manual CLI flags</span></div>
+                <div class="info-track"><div class="info-fill saas" style="--w:0.88"></div></div>
+              </div>
+            </div>
+            <div class="info-takeaway">1 click, zero typing</div>
+          </article>
+
+          <article class="info-card" data-cat="dx" style="--i:3">
+            <div class="info-card-head">
+              <h3>Next.js / Vite Dev Mode</h3>
+              <span class="info-badge">DX</span>
+            </div>
+            <div class="info-bars">
+              <div class="info-bar-row">
+                <div class="info-meta"><span class="info-name win">GoTunnel</span><span class="info-val win">Auto Host fix</span></div>
+                <div class="info-track win-track"><div class="info-fill win" style="--w:0.14"></div></div>
+              </div>
+              <div class="info-bar-row">
+                <div class="info-meta"><span class="info-name">ngrok (Free)</span><span class="info-val">Blocked without config</span></div>
+                <div class="info-track"><div class="info-fill ngrok" style="--w:0.86"></div></div>
+              </div>
+              <div class="info-bar-row">
+                <div class="info-meta"><span class="info-name">Paid SaaS</span><span class="info-val">Manual allowlist</span></div>
+                <div class="info-track"><div class="info-fill saas" style="--w:0.92"></div></div>
+              </div>
+            </div>
+            <div class="info-takeaway">Works out of the box</div>
+          </article>
+
+          <article class="info-card" data-cat="cost" style="--i:4">
+            <div class="info-card-head">
+              <h3>Browser Warning Page</h3>
+              <span class="info-badge">UX</span>
+            </div>
+            <div class="info-bars">
+              <div class="info-bar-row">
+                <div class="info-meta"><span class="info-name win">GoTunnel</span><span class="info-val win">None (direct)</span></div>
+                <div class="info-track win-track"><div class="info-fill win" style="--w:0.10"></div></div>
+              </div>
+              <div class="info-bar-row">
+                <div class="info-meta"><span class="info-name">ngrok (Free)</span><span class="info-val">Interstitial screen</span></div>
+                <div class="info-track"><div class="info-fill ngrok" style="--w:0.95"></div></div>
+              </div>
+              <div class="info-bar-row">
+                <div class="info-meta"><span class="info-name">Paid SaaS</span><span class="info-val">Varies by tier</span></div>
+                <div class="info-track"><div class="info-fill saas" style="--w:0.65"></div></div>
+              </div>
+            </div>
+            <div class="info-takeaway">Direct visitor access</div>
+          </article>
+
+          <article class="info-card" data-cat="cost" style="--i:5">
+            <div class="info-card-head">
+              <h3>Custom Domains</h3>
+              <span class="info-badge">Control</span>
+            </div>
+            <div class="info-bars">
+              <div class="info-bar-row">
+                <div class="info-meta"><span class="info-name win">GoTunnel</span><span class="info-val win">Built-in relay</span></div>
+                <div class="info-track win-track"><div class="info-fill win" style="--w:0.16"></div></div>
+              </div>
+              <div class="info-bar-row">
+                <div class="info-meta"><span class="info-name">ngrok (Free)</span><span class="info-val">Paid plans only</span></div>
+                <div class="info-track"><div class="info-fill ngrok" style="--w:0.96"></div></div>
+              </div>
+              <div class="info-bar-row">
+                <div class="info-meta"><span class="info-name">Paid SaaS</span><span class="info-val">Paid plans only</span></div>
+                <div class="info-track"><div class="info-fill saas" style="--w:0.96"></div></div>
+              </div>
+            </div>
+            <div class="info-takeaway">Self-host anytime</div>
+          </article>
+        </div>
+
+        <!-- Short Unique Toggle Button for Hidden Comparison Table -->
+        <div class="matrix-toggle-wrap">
+          <button id="toggleMatrixBtn" type="button" class="matrix-toggle-btn" aria-expanded="false" aria-controls="matrixDrawer">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><line x1="3" y1="9" x2="21" y2="9"/><line x1="9" y1="21" x2="9" y2="9"/></svg>
+            <span id="toggleMatrixLabel">Full table</span>
+            <svg class="toggle-chev" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+          </button>
+        </div>
+
+        <!-- Collapsible Full Comparison Table (hidden by default) -->
+        <div id="matrixDrawer" class="matrix-drawer" hidden>
+          <div class="matrix-toolbar">
+            <span class="matrix-toolbar-title">Full side-by-side breakdown</span>
+            <div class="filter-tabs" role="group" aria-label="Select competitor column">
+              <button type="button" class="tab-btn" data-rival="both" aria-pressed="true">Compare all</button>
+              <button type="button" class="tab-btn" data-rival="ngrok" aria-pressed="false">vs. ngrok</button>
+              <button type="button" class="tab-btn" data-rival="saas" aria-pressed="false">vs. Paid SaaS</button>
+            </div>
+          </div>
+
+          <div class="matrix-shell" data-rival-mode="both">
+            <div class="matrix-row matrix-head" role="row">
+              <div class="m-cell m-feat">Capability</div>
+              <div class="m-cell m-win">
+                <span class="m-win-dot" aria-hidden="true"></span>GoTunnel
+              </div>
+              <div class="m-cell m-ngrok">ngrok (Free Tier)</div>
+              <div class="m-cell m-saas">Paid Tunnel SaaS</div>
+            </div>
+
+            <div class="matrix-row" data-cat="cost">
+              <div class="m-cell m-feat">Price</div>
+              <div class="m-cell m-win">
+                <svg class="m-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+                <span>Free forever (zero subscriptions)</span>
+              </div>
+              <div class="m-cell m-ngrok">Limited; paid plans for more features</div>
+              <div class="m-cell m-saas">$8 – $20+/month</div>
+            </div>
+
+            <div class="matrix-row" data-cat="dx">
+              <div class="m-cell m-feat">Installation</div>
+              <div class="m-cell m-win">
+                <svg class="m-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+                <span>1 standalone <code>.exe</code> (no runtime needed)</span>
+              </div>
+              <div class="m-cell m-ngrok">CLI install + PATH + signup + authtoken</div>
+              <div class="m-cell m-saas">CLI + account required</div>
+            </div>
+
+            <div class="matrix-row" data-cat="dx">
+              <div class="m-cell m-feat">Port Discovery</div>
+              <div class="m-cell m-win">
+                <svg class="m-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+                <span>Automatic live scan (Frontend / Backend)</span>
+              </div>
+              <div class="m-cell m-ngrok">Manual CLI typing (<code>ngrok http 3000</code>)</div>
+              <div class="m-cell m-saas">Manual CLI commands</div>
+            </div>
+
+            <div class="matrix-row" data-cat="dx">
+              <div class="m-cell m-feat">Next.js / Vite Dev Mode</div>
+              <div class="m-cell m-win">
+                <svg class="m-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+                <span>Works out of the box (auto-rewrites Host &amp; Origin)</span>
+              </div>
+              <div class="m-cell m-ngrok">Often blocked unless you edit config</div>
+              <div class="m-cell m-saas">Manual config needed</div>
+            </div>
+
+            <div class="matrix-row" data-cat="cost">
+              <div class="m-cell m-feat">Browser Warning Page</div>
+              <div class="m-cell m-win">
+                <svg class="m-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+                <span>None — visitors open your site directly</span>
+              </div>
+              <div class="m-cell m-ngrok">Shows an ngrok interstitial warning page</div>
+              <div class="m-cell m-saas">Varies by tier</div>
+            </div>
+
+            <div class="matrix-row" data-cat="cost">
+              <div class="m-cell m-feat">Self-Hosted Custom Domains</div>
+              <div class="m-cell m-win">
+                <svg class="m-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+                <span>Built-in (connect your own relay anytime)</span>
+              </div>
+              <div class="m-cell m-ngrok">Paid plans only</div>
+              <div class="m-cell m-saas">Paid plans only</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Install & Requirements -->
+    <section id="install" class="section">
+      <div class="wrap">
+        <div class="install-grid reveal">
+          <div class="panel">
+            <h2>Install in 30 seconds</h2>
+            <p style="color:var(--color-ink-2);margin-top:6px;font-size:14.5px">Install via PowerShell with a Desktop shortcut, or download the standalone executable directly.</p>
+
+            <div class="cmd-block">
+              <code>irm https://raw.githubusercontent.com/AshikReza/gotunnel/main/install.ps1 | iex</code>
+              <button id="copyInstallPs" type="button" class="btn btn-xs">Copy</button>
+            </div>
+
+            <ol class="steps-list">
+              <li><strong>Start your local project</strong> (for example <code>npm run dev</code>).</li>
+              <li><strong>Open GoTunnel</strong> and click <strong>Go live</strong> beside your port.</li>
+              <li><strong>Share the link</strong> on any phone or external browser.</li>
+            </ol>
+
+            <div style="margin-top:20px;display:flex;gap:12px;flex-wrap:wrap;align-items:center">
+              <a class="btn btn-brand" href="https://github.com/AshikReza/gotunnel/releases/latest/download/GoTunnel.exe">
+                <span>Download GoTunnel.exe</span>
+              </a>
+              <a class="text-cta" style="color:var(--color-ink-2)" href="https://github.com/AshikReza/gotunnel/releases/latest" target="_blank" rel="noopener">
+                <span>Release notes</span>
+                <span class="arrow">→</span>
+              </a>
+            </div>
+          </div>
+
+          <aside class="panel">
+            <h2>Requirements &amp; notes</h2>
+            <div class="req-list">
+              <p><strong>System:</strong> Windows 10 or Windows 11 (64-bit) with Microsoft Edge WebView2 Runtime (built into Windows 11 and most updated Windows 10 PCs).</p>
+              <p><strong>Zero dependencies:</strong> No Go, Rust, Node.js, or external binaries required—everything is bundled inside <code>GoTunnel.exe</code>.</p>
+              <p><strong>Quick Tunnel limits:</strong> Generates a random <code>*.trycloudflare.com</code> link on each start, supports up to 200 concurrent requests, and shuts down all active tunnels when you close GoTunnel.</p>
+              <p><strong>Self-hosting:</strong> Connect your own custom domain relay anytime under Server Settings inside the app.</p>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <span>GoTunnel · Standalone localhost tunneling for Windows</span>
+      <div class="footer-links">
+        <a href="https://github.com/AshikReza/gotunnel" target="_blank" rel="noopener">GitHub</a>
+        <a href="https://github.com/AshikReza/gotunnel/releases/latest" target="_blank" rel="noopener">Releases</a>
+        <a href="https://raw.githubusercontent.com/AshikReza/gotunnel/main/install.ps1" target="_blank" rel="noopener">install.ps1</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="app.js" defer></script>
+</body>
+</html>
