@@ -1,28 +1,52 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 184" width="880" height="184" role="img" aria-label="GoTunnel vs CLI Tunneling Tools">
-  <rect width="880" height="184" rx="16" fill="#0b0e14" stroke="#212938" stroke-width="1.5"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 172" width="880" height="172" role="img" aria-label="GoTunnel vs CLI Tunneling Workflow">
+  <defs>
+    <style>
+      .bar-fill {
+        transform-box: fill-box;
+        transform-origin: left center;
+        animation: goFill 3.2s cubic-bezier(0.16, 1, 0.3, 1) infinite;
+      }
+      @keyframes goFill {
+        0% { transform: scaleX(0.08); }
+        45%, 88% { transform: scaleX(1); }
+        100% { transform: scaleX(0.08); }
+      }
+      .row-dot {
+        animation: liveGlow 2.4s ease-in-out infinite;
+      }
+      @keyframes liveGlow {
+        0%, 100% { opacity: 1; }
+        50% { opacity: 0.4; }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .bar-fill, .row-dot { animation: none !important; transform: scaleX(1) !important; opacity: 1 !important; }
+      }
+    </style>
+  </defs>
+
+  <rect width="880" height="172" rx="14" fill="#0b0e14" stroke="#212938" stroke-width="1"/>
 
   <!-- Row 1: Legacy CLI tools -->
-  <g transform="translate(24, 22)">
-    <rect width="832" height="62" rx="10" fill="#141923" stroke="#263042"/>
-    <text x="18" y="26" fill="#94a3b8" font-family="Segoe UI, sans-serif" font-size="12" font-weight="600">Traditional CLI Tools (ngrok / manual tunnels)</text>
-    <text x="18" y="46" fill="#64748b" font-family="Cascadia Code, Consolas, monospace" font-size="11.5">Install CLI -> Sign up -> Copy token -> Run terminal cmd -> Edit allowedDevOrigins -> Hit warning page</text>
-    <rect x="708" y="18" width="106" height="26" rx="6" fill="#ef44441a" stroke="#ef444444"/>
-    <text x="761" y="35" text-anchor="middle" fill="#fca5a5" font-family="Segoe UI, sans-serif" font-size="11" font-weight="600">5+ Manual Steps</text>
+  <g transform="translate(20, 20)">
+    <rect width="840" height="58" rx="10" fill="#141923" stroke="#212938"/>
+    <text x="18" y="24" fill="#94a3b8" font-family="Segoe UI, system-ui, sans-serif" font-size="12" font-weight="500">Traditional CLI tools (ngrok / manual tunnels)</text>
+    <text x="18" y="43" fill="#6b7689" font-family="Cascadia Code, Consolas, monospace" font-size="11">Install CLI -&gt; Signup -&gt; Authtoken -&gt; Type command -&gt; Edit allowedDevOrigins -&gt; Warning page</text>
+    <rect x="706" y="17" width="116" height="24" rx="6" fill="#0b0e14" stroke="#2f3a4f"/>
+    <text x="764" y="33" text-anchor="middle" fill="#94a3b8" font-family="Cascadia Code, Consolas, monospace" font-size="10.5" font-weight="500">5+ manual steps</text>
   </g>
 
   <!-- Row 2: GoTunnel -->
-  <g transform="translate(24, 98)">
-    <rect width="832" height="64" rx="10" fill="#10b98110" stroke="#10b98166"/>
-    <text x="18" y="26" fill="#f1f5f9" font-family="Segoe UI, sans-serif" font-size="13" font-weight="700">GoTunnel Desktop App</text>
-    <text x="18" y="47" fill="#34d399" font-family="Cascadia Code, Consolas, monospace" font-size="12">Open GoTunnel.exe -> Click "Go live" -> Instant HTTPS URL</text>
+  <g transform="translate(20, 92)">
+    <rect width="840" height="60" rx="10" fill="#141923" stroke="#3b82f666"/>
+    <circle class="row-dot" cx="22" cy="21" r="3" fill="#10b981"/>
+    <text x="32" y="25" fill="#f1f5f9" font-family="Segoe UI, system-ui, sans-serif" font-size="12.5" font-weight="500">GoTunnel desktop app</text>
+    <text x="18" y="44" fill="#93c5fd" font-family="Cascadia Code, Consolas, monospace" font-size="11.5">Open GoTunnel.exe -&gt; Click Go live -&gt; Share HTTPS link or QR code</text>
 
-    <!-- Animated Speed Progress Bar -->
-    <rect x="500" y="26" width="186" height="10" rx="5" fill="#0b0e14" stroke="#212938"/>
-    <rect x="502" y="28" width="0" height="6" rx="3" fill="#10b981">
-      <animate attributeName="width" values="18;182;182" dur="2.2s" repeatCount="indefinite"/>
-    </rect>
+    <!-- Calm animated completion bar -->
+    <rect x="524" y="26" width="164" height="6" rx="3" fill="#0b0e14" stroke="#212938"/>
+    <rect class="bar-fill" x="524" y="26" width="164" height="6" rx="3" fill="#3b82f6"/>
 
-    <rect x="708" y="19" width="106" height="26" rx="6" fill="#10b98126" stroke="#10b98166"/>
-    <text x="761" y="36" text-anchor="middle" fill="#34d399" font-family="Segoe UI, sans-serif" font-size="11.5" font-weight="700">1-Click &amp; Free</text>
+    <rect x="706" y="18" width="116" height="24" rx="6" fill="#3b82f61f" stroke="#3b82f666"/>
+    <text x="764" y="34" text-anchor="middle" fill="#93c5fd" font-family="Cascadia Code, Consolas, monospace" font-size="10.5" font-weight="500">1 click · Free</text>
   </g>
 </svg>

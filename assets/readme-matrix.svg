@@ -1,252 +1,202 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 492" width="880" height="492" role="img" aria-label="GoTunnel vs ngrok and Paid Tunnel SaaS Comparison Cards">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 468" width="880" height="468" role="img" aria-label="GoTunnel vs ngrok and Paid Tunnel SaaS Comparison Cards">
   <defs>
-    <linearGradient id="cardBg" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0%" stop-color="#131924"/>
-      <stop offset="100%" stop-color="#0f141e"/>
-    </linearGradient>
-    <linearGradient id="winBar" x1="0" y1="0" x2="1" y2="0">
-      <stop offset="0%" stop-color="#3b82f6"/>
-      <stop offset="100%" stop-color="#10b981"/>
-    </linearGradient>
-    <linearGradient id="ngrokBar" x1="0" y1="0" x2="1" y2="0">
-      <stop offset="0%" stop-color="#d97706"/>
-      <stop offset="100%" stop-color="#f59e0b"/>
-    </linearGradient>
-    <linearGradient id="saasBar" x1="0" y1="0" x2="1" y2="0">
-      <stop offset="0%" stop-color="#dc2626"/>
-      <stop offset="100%" stop-color="#f97316"/>
-    </linearGradient>
     <style>
-      .card { fill: url(#cardBg); stroke: #253042; stroke-width: 1.4; transition: stroke 0.25s ease, transform 0.25s ease; }
-      .card-group:hover .card { stroke: #3b82f6; }
-      .title { fill: #f8fafc; font-family: "Segoe UI", system-ui, -apple-system, sans-serif; font-size: 16px; font-weight: 700; letter-spacing: -0.2px; }
-      .lbl-win { fill: #e2e8f0; font-family: "Segoe UI", system-ui, sans-serif; font-size: 12px; font-weight: 600; }
-      .val-win { fill: #34d399; font-family: "Cascadia Code", Consolas, monospace; font-size: 11.5px; font-weight: 700; text-anchor: end; }
-      .lbl-other { fill: #94a3b8; font-family: "Segoe UI", system-ui, sans-serif; font-size: 11.5px; font-weight: 500; }
-      .val-other { fill: #94a3b8; font-family: "Segoe UI", system-ui, sans-serif; font-size: 11px; font-weight: 500; text-anchor: end; }
-      .track { fill: #090c12; stroke: #1e2636; stroke-width: 1; }
-      .takeaway { fill: #ffffff; font-family: "Segoe UI", system-ui, sans-serif; font-size: 17px; font-weight: 700; letter-spacing: -0.3px; }
-      .underline-glow { stroke: #38bdf8; stroke-width: 2.5; stroke-linecap: round; }
+      .card { fill: #141923; stroke: #212938; stroke-width: 1; }
+      .title { fill: #f1f5f9; font-family: "Segoe UI", system-ui, -apple-system, sans-serif; font-size: 14.5px; font-weight: 500; }
+      .lbl-win { fill: #f1f5f9; font-family: "Segoe UI", system-ui, sans-serif; font-size: 11.5px; font-weight: 500; }
+      .val-win { fill: #93c5fd; font-family: "Cascadia Code", Consolas, monospace; font-size: 11px; font-weight: 500; text-anchor: end; }
+      .lbl-other { fill: #94a3b8; font-family: "Segoe UI", system-ui, sans-serif; font-size: 11.5px; font-weight: 400; }
+      .val-other { fill: #6b7689; font-family: "Cascadia Code", Consolas, monospace; font-size: 10.5px; font-weight: 400; text-anchor: end; }
+      .track { fill: #0b0e14; stroke: #212938; stroke-width: 1; }
+      .takeaway { fill: #f1f5f9; font-family: "Segoe UI", system-ui, sans-serif; font-size: 14px; font-weight: 500; }
+      .divider { stroke: #212938; stroke-width: 1; }
+
+      .card-in {
+        opacity: 0;
+        transform: translateY(6px);
+        animation: cardRise 500ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+      }
+      .b {
+        transform-box: fill-box;
+        transform-origin: left center;
+        transform: scaleX(0);
+        animation: barGrow 680ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+      }
+      .d1 { animation-delay: 60ms; }
+      .d2 { animation-delay: 140ms; }
+      .d3 { animation-delay: 220ms; }
+      .d4 { animation-delay: 300ms; }
+      .d5 { animation-delay: 380ms; }
+      .d6 { animation-delay: 460ms; }
+
+      .b1 { animation-delay: 220ms; }
+      .b2 { animation-delay: 300ms; }
+      .b3 { animation-delay: 380ms; }
+      .b4 { animation-delay: 460ms; }
+      .b5 { animation-delay: 540ms; }
+      .b6 { animation-delay: 620ms; }
+
+      @keyframes cardRise { to { opacity: 1; transform: translateY(0); } }
+      @keyframes barGrow { to { transform: scaleX(1); } }
+
       @media (prefers-reduced-motion: reduce) {
-        * { animation: none !important; }
+        .card-in, .b { animation: none !important; opacity: 1 !important; transform: none !important; }
       }
     </style>
   </defs>
 
-  <!-- Canvas Background -->
-  <rect width="880" height="492" rx="18" fill="#090d14" stroke="#1e2636" stroke-width="1.5"/>
+  <!-- Canvas -->
+  <rect width="880" height="468" rx="14" fill="#0b0e14" stroke="#212938" stroke-width="1"/>
 
-  <!-- ================= ROW 1 ================= -->
+  <!-- ROW 1 -->
+  <g transform="translate(16, 16)">
+    <g class="card-in d1">
+      <rect class="card" width="272" height="210" rx="12"/>
+      <text class="title" x="20" y="30">Price and plans</text>
 
-  <!-- CARD 1: Price -->
-  <g class="card-group" transform="translate(16, 16)">
-    <rect class="card" width="272" height="222" rx="14"/>
-    <text class="title" x="18" y="30">Price &amp; Subscriptions</text>
+      <text class="lbl-win" x="20" y="60">GoTunnel</text>
+      <text class="val-win" x="252" y="60">$0 forever</text>
+      <rect class="track" x="20" y="67" width="232" height="8" rx="4"/>
+      <rect class="b b1" x="20" y="67" width="24" height="8" rx="4" fill="#3b82f6"/>
 
-    <!-- GoTunnel -->
-    <text class="lbl-win" x="18" y="60">GoTunnel</text>
-    <text class="val-win" x="254" y="60">$0 forever</text>
-    <rect class="track" x="18" y="67" width="236" height="11" rx="5.5"/>
-    <rect x="19" y="68" width="24" height="9" rx="4.5" fill="url(#winBar)">
-      <animate attributeName="width" values="10;26;24" dur="2.8s" repeatCount="indefinite"/>
-    </rect>
+      <text class="lbl-other" x="20" y="98">ngrok (free)</text>
+      <text class="val-other" x="252" y="98">Limited tier</text>
+      <rect class="track" x="20" y="105" width="232" height="8" rx="4"/>
+      <rect class="b b1" x="20" y="105" width="144" height="8" rx="4" fill="#525b70"/>
 
-    <!-- ngrok Free -->
-    <text class="lbl-other" x="18" y="100">ngrok (Free)</text>
-    <text class="val-other" x="254" y="100">Strict limits</text>
-    <rect class="track" x="18" y="107" width="236" height="11" rx="5.5"/>
-    <rect x="19" y="108" width="144" height="9" rx="4.5" fill="url(#ngrokBar)">
-      <animate attributeName="width" values="40;144;144" dur="3.4s" repeatCount="indefinite"/>
-    </rect>
+      <text class="lbl-other" x="20" y="136">Paid SaaS</text>
+      <text class="val-other" x="252" y="136">$8 - $20+/mo</text>
+      <rect class="track" x="20" y="143" width="232" height="8" rx="4"/>
+      <rect class="b b1" x="20" y="143" width="224" height="8" rx="4" fill="#363d4d"/>
 
-    <!-- Paid SaaS -->
-    <text class="lbl-other" x="18" y="140">Paid SaaS</text>
-    <text class="val-other" x="254" y="140">$8–$20+/mo</text>
-    <rect class="track" x="18" y="147" width="236" height="11" rx="5.5"/>
-    <rect x="19" y="148" width="228" height="9" rx="4.5" fill="url(#saasBar)">
-      <animate attributeName="width" values="60;228;228" dur="3.4s" repeatCount="indefinite"/>
-    </rect>
-
-    <text class="takeaway" x="18" y="192">Free forever</text>
-    <line class="underline-glow" x1="18" y1="201" x2="122" y2="201">
-      <animate attributeName="x2" values="48;122;122" dur="2.8s" repeatCount="indefinite"/>
-    </line>
+      <line class="divider" x1="20" y1="169" x2="252" y2="169"/>
+      <text class="takeaway" x="20" y="191">Free forever</text>
+    </g>
   </g>
 
-  <!-- CARD 2: Installation -->
-  <g class="card-group" transform="translate(304, 16)">
-    <rect class="card" width="272" height="222" rx="14"/>
-    <text class="title" x="18" y="30">Setup &amp; Installation</text>
+  <g transform="translate(304, 16)">
+    <g class="card-in d2">
+      <rect class="card" width="272" height="210" rx="12"/>
+      <text class="title" x="20" y="30">Setup and install</text>
 
-    <!-- GoTunnel -->
-    <text class="lbl-win" x="18" y="60">GoTunnel</text>
-    <text class="val-win" x="254" y="60">1 .exe file</text>
-    <rect class="track" x="18" y="67" width="236" height="11" rx="5.5"/>
-    <rect x="19" y="68" width="22" height="9" rx="4.5" fill="url(#winBar)">
-      <animate attributeName="width" values="10;24;22" dur="2.8s" begin="0.2s" repeatCount="indefinite"/>
-    </rect>
+      <text class="lbl-win" x="20" y="60">GoTunnel</text>
+      <text class="val-win" x="252" y="60">1 .exe file</text>
+      <rect class="track" x="20" y="67" width="232" height="8" rx="4"/>
+      <rect class="b b2" x="20" y="67" width="22" height="8" rx="4" fill="#3b82f6"/>
 
-    <!-- ngrok Free -->
-    <text class="lbl-other" x="18" y="100">ngrok (Free)</text>
-    <text class="val-other" x="254" y="100">CLI + signup + token</text>
-    <rect class="track" x="18" y="107" width="236" height="11" rx="5.5"/>
-    <rect x="19" y="108" width="204" height="9" rx="4.5" fill="url(#ngrokBar)">
-      <animate attributeName="width" values="50;204;204" dur="3.4s" begin="0.2s" repeatCount="indefinite"/>
-    </rect>
+      <text class="lbl-other" x="20" y="98">ngrok (free)</text>
+      <text class="val-other" x="252" y="98">CLI + token</text>
+      <rect class="track" x="20" y="105" width="232" height="8" rx="4"/>
+      <rect class="b b2" x="20" y="105" width="198" height="8" rx="4" fill="#525b70"/>
 
-    <!-- Paid SaaS -->
-    <text class="lbl-other" x="18" y="140">Paid SaaS</text>
-    <text class="val-other" x="254" y="140">CLI + account</text>
-    <rect class="track" x="18" y="147" width="236" height="11" rx="5.5"/>
-    <rect x="19" y="148" width="178" height="9" rx="4.5" fill="url(#saasBar)">
-      <animate attributeName="width" values="50;178;178" dur="3.4s" begin="0.2s" repeatCount="indefinite"/>
-    </rect>
+      <text class="lbl-other" x="20" y="136">Paid SaaS</text>
+      <text class="val-other" x="252" y="136">CLI + account</text>
+      <rect class="track" x="20" y="143" width="232" height="8" rx="4"/>
+      <rect class="b b2" x="20" y="143" width="176" height="8" rx="4" fill="#363d4d"/>
 
-    <text class="takeaway" x="18" y="192">Zero runtime needed</text>
-    <line class="underline-glow" x1="18" y1="201" x2="188" y2="201">
-      <animate attributeName="x2" values="58;188;188" dur="2.8s" begin="0.2s" repeatCount="indefinite"/>
-    </line>
+      <line class="divider" x1="20" y1="169" x2="252" y2="169"/>
+      <text class="takeaway" x="20" y="191">Zero runtime needed</text>
+    </g>
   </g>
 
-  <!-- CARD 3: Port Discovery -->
-  <g class="card-group" transform="translate(592, 16)">
-    <rect class="card" width="272" height="222" rx="14"/>
-    <text class="title" x="18" y="30">Port Discovery</text>
+  <g transform="translate(592, 16)">
+    <g class="card-in d3">
+      <rect class="card" width="272" height="210" rx="12"/>
+      <text class="title" x="20" y="30">Port discovery</text>
 
-    <!-- GoTunnel -->
-    <text class="lbl-win" x="18" y="60">GoTunnel</text>
-    <text class="val-win" x="254" y="60">Auto live scan</text>
-    <rect class="track" x="18" y="67" width="236" height="11" rx="5.5"/>
-    <rect x="19" y="68" width="24" height="9" rx="4.5" fill="url(#winBar)">
-      <animate attributeName="width" values="10;26;24" dur="2.8s" begin="0.4s" repeatCount="indefinite"/>
-    </rect>
+      <text class="lbl-win" x="20" y="60">GoTunnel</text>
+      <text class="val-win" x="252" y="60">Auto scan</text>
+      <rect class="track" x="20" y="67" width="232" height="8" rx="4"/>
+      <rect class="b b3" x="20" y="67" width="24" height="8" rx="4" fill="#3b82f6"/>
 
-    <!-- ngrok Free -->
-    <text class="lbl-other" x="18" y="100">ngrok (Free)</text>
-    <text class="val-other" x="254" y="100">Manual CLI typing</text>
-    <rect class="track" x="18" y="107" width="236" height="11" rx="5.5"/>
-    <rect x="19" y="108" width="194" height="9" rx="4.5" fill="url(#ngrokBar)">
-      <animate attributeName="width" values="50;194;194" dur="3.4s" begin="0.4s" repeatCount="indefinite"/>
-    </rect>
+      <text class="lbl-other" x="20" y="98">ngrok (free)</text>
+      <text class="val-other" x="252" y="98">Manual CLI</text>
+      <rect class="track" x="20" y="105" width="232" height="8" rx="4"/>
+      <rect class="b b3" x="20" y="105" width="188" height="8" rx="4" fill="#525b70"/>
 
-    <!-- Paid SaaS -->
-    <text class="lbl-other" x="18" y="140">Paid SaaS</text>
-    <text class="val-other" x="254" y="140">Manual CLI flags</text>
-    <rect class="track" x="18" y="147" width="236" height="11" rx="5.5"/>
-    <rect x="19" y="148" width="212" height="9" rx="4.5" fill="url(#saasBar)">
-      <animate attributeName="width" values="50;212;212" dur="3.4s" begin="0.4s" repeatCount="indefinite"/>
-    </rect>
+      <text class="lbl-other" x="20" y="136">Paid SaaS</text>
+      <text class="val-other" x="252" y="136">Manual flags</text>
+      <rect class="track" x="20" y="143" width="232" height="8" rx="4"/>
+      <rect class="b b3" x="20" y="143" width="206" height="8" rx="4" fill="#363d4d"/>
 
-    <text class="takeaway" x="18" y="192">1 click, zero typing</text>
-    <line class="underline-glow" x1="18" y1="201" x2="180" y2="201">
-      <animate attributeName="x2" values="58;180;180" dur="2.8s" begin="0.4s" repeatCount="indefinite"/>
-    </line>
+      <line class="divider" x1="20" y1="169" x2="252" y2="169"/>
+      <text class="takeaway" x="20" y="191">1 click, zero typing</text>
+    </g>
   </g>
 
-  <!-- ================= ROW 2 ================= -->
+  <!-- ROW 2 -->
+  <g transform="translate(16, 242)">
+    <g class="card-in d4">
+      <rect class="card" width="272" height="210" rx="12"/>
+      <text class="title" x="20" y="30">Next.js / Vite dev</text>
 
-  <!-- CARD 4: Next.js / Vite Dev Mode -->
-  <g class="card-group" transform="translate(16, 254)">
-    <rect class="card" width="272" height="222" rx="14"/>
-    <text class="title" x="18" y="30">Next.js / Vite Dev Mode</text>
+      <text class="lbl-win" x="20" y="60">GoTunnel</text>
+      <text class="val-win" x="252" y="60">Auto rewrite</text>
+      <rect class="track" x="20" y="67" width="232" height="8" rx="4"/>
+      <rect class="b b4" x="20" y="67" width="26" height="8" rx="4" fill="#3b82f6"/>
 
-    <!-- GoTunnel -->
-    <text class="lbl-win" x="18" y="60">GoTunnel</text>
-    <text class="val-win" x="254" y="60">Auto Host fix</text>
-    <rect class="track" x="18" y="67" width="236" height="11" rx="5.5"/>
-    <rect x="19" y="68" width="26" height="9" rx="4.5" fill="url(#winBar)">
-      <animate attributeName="width" values="10;28;26" dur="2.8s" begin="0.6s" repeatCount="indefinite"/>
-    </rect>
+      <text class="lbl-other" x="20" y="98">ngrok (free)</text>
+      <text class="val-other" x="252" y="98">Edit config</text>
+      <rect class="track" x="20" y="105" width="232" height="8" rx="4"/>
+      <rect class="b b4" x="20" y="105" width="202" height="8" rx="4" fill="#525b70"/>
 
-    <!-- ngrok Free -->
-    <text class="lbl-other" x="18" y="100">ngrok (Free)</text>
-    <text class="val-other" x="254" y="100">Blocked without config</text>
-    <rect class="track" x="18" y="107" width="236" height="11" rx="5.5"/>
-    <rect x="19" y="108" width="208" height="9" rx="4.5" fill="url(#ngrokBar)">
-      <animate attributeName="width" values="50;208;208" dur="3.4s" begin="0.6s" repeatCount="indefinite"/>
-    </rect>
+      <text class="lbl-other" x="20" y="136">Paid SaaS</text>
+      <text class="val-other" x="252" y="136">Manual list</text>
+      <rect class="track" x="20" y="143" width="232" height="8" rx="4"/>
+      <rect class="b b4" x="20" y="143" width="214" height="8" rx="4" fill="#363d4d"/>
 
-    <!-- Paid SaaS -->
-    <text class="lbl-other" x="18" y="140">Paid SaaS</text>
-    <text class="val-other" x="254" y="140">Manual allowlist</text>
-    <rect class="track" x="18" y="147" width="236" height="11" rx="5.5"/>
-    <rect x="19" y="148" width="218" height="9" rx="4.5" fill="url(#saasBar)">
-      <animate attributeName="width" values="50;218;218" dur="3.4s" begin="0.6s" repeatCount="indefinite"/>
-    </rect>
-
-    <text class="takeaway" x="18" y="192">Works out of the box</text>
-    <line class="underline-glow" x1="18" y1="201" x2="194" y2="201">
-      <animate attributeName="x2" values="58;194;194" dur="2.8s" begin="0.6s" repeatCount="indefinite"/>
-    </line>
+      <line class="divider" x1="20" y1="169" x2="252" y2="169"/>
+      <text class="takeaway" x="20" y="191">Works out of the box</text>
+    </g>
   </g>
 
-  <!-- CARD 5: Browser Warning Page -->
-  <g class="card-group" transform="translate(304, 254)">
-    <rect class="card" width="272" height="222" rx="14"/>
-    <text class="title" x="18" y="30">Browser Warning Page</text>
+  <g transform="translate(304, 242)">
+    <g class="card-in d5">
+      <rect class="card" width="272" height="210" rx="12"/>
+      <text class="title" x="20" y="30">Browser warning page</text>
 
-    <!-- GoTunnel -->
-    <text class="lbl-win" x="18" y="60">GoTunnel</text>
-    <text class="val-win" x="254" y="60">None (direct)</text>
-    <rect class="track" x="18" y="67" width="236" height="11" rx="5.5"/>
-    <rect x="19" y="68" width="20" height="9" rx="4.5" fill="url(#winBar)">
-      <animate attributeName="width" values="8;22;20" dur="2.8s" begin="0.8s" repeatCount="indefinite"/>
-    </rect>
+      <text class="lbl-win" x="20" y="60">GoTunnel</text>
+      <text class="val-win" x="252" y="60">None</text>
+      <rect class="track" x="20" y="67" width="232" height="8" rx="4"/>
+      <rect class="b b5" x="20" y="67" width="20" height="8" rx="4" fill="#3b82f6"/>
 
-    <!-- ngrok Free -->
-    <text class="lbl-other" x="18" y="100">ngrok (Free)</text>
-    <text class="val-other" x="254" y="100">Interstitial screen</text>
-    <rect class="track" x="18" y="107" width="236" height="11" rx="5.5"/>
-    <rect x="19" y="108" width="226" height="9" rx="4.5" fill="url(#ngrokBar)">
-      <animate attributeName="width" values="60;226;226" dur="3.4s" begin="0.8s" repeatCount="indefinite"/>
-    </rect>
+      <text class="lbl-other" x="20" y="98">ngrok (free)</text>
+      <text class="val-other" x="252" y="98">Interstitial</text>
+      <rect class="track" x="20" y="105" width="232" height="8" rx="4"/>
+      <rect class="b b5" x="20" y="105" width="220" height="8" rx="4" fill="#525b70"/>
 
-    <!-- Paid SaaS -->
-    <text class="lbl-other" x="18" y="140">Paid SaaS</text>
-    <text class="val-other" x="254" y="140">Varies by tier</text>
-    <rect class="track" x="18" y="147" width="236" height="11" rx="5.5"/>
-    <rect x="19" y="148" width="152" height="9" rx="4.5" fill="url(#saasBar)">
-      <animate attributeName="width" values="40;152;152" dur="3.4s" begin="0.8s" repeatCount="indefinite"/>
-    </rect>
+      <text class="lbl-other" x="20" y="136">Paid SaaS</text>
+      <text class="val-other" x="252" y="136">Varies</text>
+      <rect class="track" x="20" y="143" width="232" height="8" rx="4"/>
+      <rect class="b b5" x="20" y="143" width="146" height="8" rx="4" fill="#363d4d"/>
 
-    <text class="takeaway" x="18" y="192">Direct visitor access</text>
-    <line class="underline-glow" x1="18" y1="201" x2="196" y2="201">
-      <animate attributeName="x2" values="58;196;196" dur="2.8s" begin="0.8s" repeatCount="indefinite"/>
-    </line>
+      <line class="divider" x1="20" y1="169" x2="252" y2="169"/>
+      <text class="takeaway" x="20" y="191">Direct visitor access</text>
+    </g>
   </g>
 
-  <!-- CARD 6: Self-Hosted Custom Domains -->
-  <g class="card-group" transform="translate(592, 254)">
-    <rect class="card" width="272" height="222" rx="14"/>
-    <text class="title" x="18" y="30">Custom Domains</text>
+  <g transform="translate(592, 242)">
+    <g class="card-in d6">
+      <rect class="card" width="272" height="210" rx="12"/>
+      <text class="title" x="20" y="30">Inspector and access</text>
 
-    <!-- GoTunnel -->
-    <text class="lbl-win" x="18" y="60">GoTunnel</text>
-    <text class="val-win" x="254" y="60">Built-in relay</text>
-    <rect class="track" x="18" y="67" width="236" height="11" rx="5.5"/>
-    <rect x="19" y="68" width="28" height="9" rx="4.5" fill="url(#winBar)">
-      <animate attributeName="width" values="10;30;28" dur="2.8s" begin="1s" repeatCount="indefinite"/>
-    </rect>
+      <text class="lbl-win" x="20" y="60">GoTunnel</text>
+      <text class="val-win" x="252" y="60">Built-in free</text>
+      <rect class="track" x="20" y="67" width="232" height="8" rx="4"/>
+      <rect class="b b6" x="20" y="67" width="26" height="8" rx="4" fill="#3b82f6"/>
 
-    <!-- ngrok Free -->
-    <text class="lbl-other" x="18" y="100">ngrok (Free)</text>
-    <text class="val-other" x="254" y="100">Paid plans only</text>
-    <rect class="track" x="18" y="107" width="236" height="11" rx="5.5"/>
-    <rect x="19" y="108" width="230" height="9" rx="4.5" fill="url(#ngrokBar)">
-      <animate attributeName="width" values="60;230;230" dur="3.4s" begin="1s" repeatCount="indefinite"/>
-    </rect>
+      <text class="lbl-other" x="20" y="98">ngrok (free)</text>
+      <text class="val-other" x="252" y="98">Limited / paid</text>
+      <rect class="track" x="20" y="105" width="232" height="8" rx="4"/>
+      <rect class="b b6" x="20" y="105" width="212" height="8" rx="4" fill="#525b70"/>
 
-    <!-- Paid SaaS -->
-    <text class="lbl-other" x="18" y="140">Paid SaaS</text>
-    <text class="val-other" x="254" y="140">Paid plans only</text>
-    <rect class="track" x="18" y="147" width="236" height="11" rx="5.5"/>
-    <rect x="19" y="148" width="230" height="9" rx="4.5" fill="url(#saasBar)">
-      <animate attributeName="width" values="60;230;230" dur="3.4s" begin="1s" repeatCount="indefinite"/>
-    </rect>
+      <text class="lbl-other" x="20" y="136">Paid SaaS</text>
+      <text class="val-other" x="252" y="136">Paid add-ons</text>
+      <rect class="track" x="20" y="143" width="232" height="8" rx="4"/>
+      <rect class="b b6" x="20" y="143" width="224" height="8" rx="4" fill="#363d4d"/>
 
-    <text class="takeaway" x="18" y="192">Self-host anytime</text>
-    <line class="underline-glow" x1="18" y1="201" x2="170" y2="201">
-      <animate attributeName="x2" values="58;170;170" dur="2.8s" begin="1s" repeatCount="indefinite"/>
-    </line>
+      <line class="divider" x1="20" y1="169" x2="252" y2="169"/>
+      <text class="takeaway" x="20" y="191">QR, Replay, PIN, block</text>
+    </g>
   </g>
 </svg>
